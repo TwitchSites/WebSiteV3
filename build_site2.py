@@ -989,6 +989,9 @@ ORG_JSONLD = """<script type="application/ld+json">{"@context":"https://schema.o
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Bitchin' Blasters","alternateName":["Bitchin Blasters","Bitchin' Blasters Caboolture"],"url":"https://bitchinblasters.com.au/"}</script>"""
 
 
+SHOP = None  # online store settings, loaded further down (None = store off, pages unchanged)
+
+
 def page(title, description, active, body, extra_script=""):
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -997,7 +1000,7 @@ def page(title, description, active, body, extra_script=""):
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{title}</title>
 <meta name="description" content="{description}">
-{HEAD_LINKS}
+{HEAD_LINKS}{store_shop.head_html(SHOP)}
 {ORG_JSONLD if active == "home" else ""}
 <style>{CSS}</style>
 </head>
@@ -1012,7 +1015,7 @@ def page(title, description, active, body, extra_script=""):
 {BASE_SCRIPT}
 {extra_script}
 </script>
-{visit_counter.script_html()}
+{visit_counter.script_html()}{store_shop.body_html(SHOP)}
 </body>
 </html>"""
 
@@ -1149,7 +1152,10 @@ import sale_banner
 import terms_content
 import signup_form
 import visit_counter
+import store_shop
 SALE = sale_banner.load()
+SHOP = store_shop.load()          # None unless User Input/store/store.txt switches the online store on
+render_dynamic.SHOP = SHOP
 
 
 def enquiry_link(label, message, same_page=False, cls="btn primary", style=""):
@@ -1720,7 +1726,7 @@ pages = {
                               "3d-printing", PRINTING_BODY, render_dynamic.BRAND_FILTER_SCRIPT),
     "store.html": page("Store — Bitchin' Blasters",
                         "Gel balls and hop-ups, spare part deals, and used blasters.",
-                        "store", STORE_BODY, render_dynamic.BRAND_FILTER_SCRIPT),
+                        "store", store_shop.patch_store_body(STORE_BODY, SHOP), render_dynamic.BRAND_FILTER_SCRIPT),
     "build-gallery.html": page("Gallery — Bitchin' Blasters",
                                 "Photos and videos: builds, events, tech tips and reviews.",
                                 "build-gallery", GALLERY_BODY,
@@ -1750,6 +1756,9 @@ def _write_search_files():
     brdir = os.path.join(BASE, "brand")
     if os.path.isdir(brdir):
         urls += [SITE_URL + "/brand/" + f for f in sorted(os.listdir(brdir)) if f.endswith(".html")]
+    shdir = os.path.join(BASE, "shop")
+    if os.path.isdir(shdir):
+        urls += [SITE_URL + "/shop/" + f for f in sorted(os.listdir(shdir)) if f.endswith(".html")]
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     xml += "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n"
     with open(os.path.join(BASE, "sitemap.xml"), "w", encoding="utf-8") as f:
@@ -1770,6 +1779,10 @@ _nb = render_dynamic.write_brand_pages(
     CONTENT
 )
 print(f"brand pages: {_nb}")
+_ns = store_shop.write_item_pages(BASE, lambda title, desc, active, body: page(title, desc, active, body),
+                                  CONTENT['products'], SHOP, render_dynamic.product_img_src)
+store_shop.write_assets(BASE, SHOP)
+print(f"shop item pages: {_ns}")
 _write_search_files()
 
 print("DONE")

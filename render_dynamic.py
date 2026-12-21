@@ -14,6 +14,7 @@ import html
 import urllib.parse
 import parse_content
 
+SHOP = None  # set by the site build when the online store is switched on (None = store off, cards unchanged)
 UI_PATH = "User Input"  # relative path prefix used in generated <img src="">
 
 
@@ -169,6 +170,20 @@ def product_card(product, portfolio, show_status=False, show_price=False):
     if examples and kw_list:
         first_kw = kw_list.split(",")[0]
         examples_btn = f'<a class="btn small" href="build-gallery.html?keyword={first_kw}">See Examples</a>'
+
+    if SHOP and product.get("sku"):
+        href = f"shop/{product['sku'].lower()}.html"
+        fallback = html.escape(product.get("price") or "")
+        return f'''    <div class="card product-card shop-card" data-keywords="{kw_list}" data-brand="{html.escape((product.get('brand') or '').lower())}">
+      <a href="{href}"><img src="{thumb}" alt="{product['title']}"></a>
+      <div class="card-body">
+        <h3><a href="{href}" style="color:inherit;text-decoration:none">{product['title']}</a></h3>
+        <p>{product['description']}</p>
+        <div class="shop-live" data-base="{product['sku']}">{fallback}</div>
+        <div class="product-meta">{meta_line if show_status else ""}</div>
+        <a class="btn small primary" href="{href}">View options</a> {examples_btn}
+      </div>
+    </div>'''
 
     return f'''    <div class="card product-card" data-keywords="{kw_list}" data-brand="{html.escape((product.get('brand') or '').lower())}">
       <img src="{thumb}" alt="{product['title']}">

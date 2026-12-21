@@ -57,9 +57,11 @@ def parse_txt(path):
     return fields
 
 
+SKU_RE = re.compile(r"^[A-Z0-9]+-[A-Z0-9]+$")
+
 KNOWN_KEYS = {
     "Title", "Description", "Breakdown", "Type", "Location", "Keywords",
-    "YouTube", "Hover Start", "Highlight Length", "Captions", "Ask About", "Ask Prefill", "Brand", "Status", "Price", "Supplier Link", "Website", "Priority", "Series",
+    "YouTube", "Hover Start", "Highlight Length", "Captions", "Ask About", "Ask Prefill", "Brand", "Status", "Price", "SKU", "Supplier Link", "Website", "Priority", "Series",
 }
 
 
@@ -255,6 +257,26 @@ def parse_product_folder(section_path, section_name):
             f for f in os.listdir(item_path)
             if os.path.splitext(f)[1].lower() in IMG_EXTS
         ])
+        # SKU (e.g. NOZ-01). Photos named <SKU>-<option> (NOZ-01-L.jpg, NOZ-01-L-2.jpg) belong to that option
+        sku = (fields.get("SKU") or "").strip().upper()
+        if sku and not SKU_RE.match(sku):
+            print(f"WARNING: {item_name}: SKU '{sku}' should look like NOZ-01 (two parts). Ignored.")
+            sku = ""
+        variant_images = {}
+        if sku:
+            general = []
+            for f in images:
+                stem = os.path.splitext(f)[0].upper()
+                m = re.match(re.escape(sku) + r"-([A-Z0-9]+)(?:[ _-]\d+)?$", stem)
+                if m and not m.group(1).isdigit():
+                    variant_images.setdefault(sku + "-" + m.group(1), []).append(f)
+                else:
+                    general.append(f)
+            for k in variant_images:
+                variant_images[k].sort(key=lambda f: (bool(re.search(r"[ _-]\d+$", os.path.splitext(f)[0])), f))
+            images = general
+            if not images and variant_images:
+                images = list(variant_images[sorted(variant_images)[0]])
         # main thumbnail = file matching folder name, else first alphabetically
         stem_match = [f for f in images if os.path.splitext(f)[0] == item_name]
         ordered = group_numbered_files(images, item_name) if stem_match else images
@@ -267,6 +289,8 @@ def parse_product_folder(section_path, section_name):
             "brand": fields.get("Brand", ""),
             "status": fields.get("Status", ""),
             "price": fields.get("Price", ""),
+            "sku": sku,
+            "variant_images": variant_images,
             "keywords": parse_keywords_field(fields.get("Keywords", "")),
             "images": ordered,
             "folder": item_path,
@@ -278,15 +302,26 @@ def parse_product_folder(section_path, section_name):
     return entries
 
 
+def _check_skus(products):
+    seen = {}
+    for section, items in products.items():
+        for p in items:
+            if p.get("sku"):
+                if p["sku"] in seen:
+                    print(f"WARNING: SKU {p['sku']} is used by both '{seen[p['sku']]}' and '{p['raw_name']}'. Each product needs its own SKU.")
+                seen[p["sku"]] = p["raw_name"]
+    return products
+
+
 def parse_products():
-    return {
+    return _check_skus({
         "3d-printed": parse_product_folder(
             os.path.join(ROOT, "products", "3d-printed"), "3d-printed"),
         "spare-deals": parse_product_folder(
             os.path.join(ROOT, "products", "store", "spare-deals"), "spare-deals"),
         "used-blasters": parse_product_folder(
             os.path.join(ROOT, "products", "store", "used-blasters"), "used-blasters"),
-    }
+    })
 
 
 def parse_brands():
