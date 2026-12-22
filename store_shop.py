@@ -178,7 +178,9 @@ def write_assets(output_dir, shop):
             os.remove(path)
 
 
-SITE_FIXES = r"""/* header: keep logo and buttons on one row on mid-width screens */
+SITE_FIXES = r"""/* Store button: no dropdown (the Store page has its own category tabs) */
+.nav-tile:has(>a.tile-label[href^="store.html"])>.tile-sub{display:none!important}
+/* header: keep logo and buttons on one row on mid-width screens */
 @media (min-width:801px) and (max-width:1200px){
 .nav-wrap{flex-wrap:nowrap!important;gap:12px!important;padding:5px 16px!important}
 .brand,.brand-logo{height:108px!important;width:auto!important;flex:0 0 auto}
