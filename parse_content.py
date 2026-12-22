@@ -61,7 +61,7 @@ SKU_RE = re.compile(r"^[A-Z0-9]+-[A-Z0-9]+$")
 
 KNOWN_KEYS = {
     "Title", "Description", "Breakdown", "Type", "Location", "Keywords",
-    "YouTube", "Hover Start", "Highlight Length", "Captions", "Ask About", "Ask Prefill", "Brand", "Status", "Price", "SKU", "Supplier Link", "Website", "Priority", "Series",
+    "YouTube", "Hover Start", "Highlight Length", "Captions", "Ask About", "Ask Prefill", "Brand", "Status", "Price", "SKU", "Supplier Link", "Website", "Priority", "Series", "Coming Soon",
 }
 
 
@@ -296,6 +296,7 @@ def parse_product_folder(section_path, section_name):
             "folder": item_path,
             "priority": parse_priority(fields.get("Priority")),
             "series": (fields.get("Series") or "").strip(),
+            "coming_soon": fields.get("Coming Soon"),
         })
     entries.sort(key=priority_sort_key)
     entries = group_series(entries)

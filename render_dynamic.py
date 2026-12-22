@@ -174,7 +174,9 @@ def product_card(product, portfolio, show_status=False, show_price=False):
     if SHOP and product.get("sku"):
         href = f"shop/{product['sku'].lower()}.html"
         fallback = html.escape(product.get("price") or "")
-        return f'''    <div class="card product-card shop-card" data-keywords="{kw_list}" data-brand="{html.escape((product.get('brand') or '').lower())}">
+        soon = product.get("coming_soon")
+        soon_attr = "" if soon is None else f' data-soon="{html.escape(soon, quote=True)}"'
+        return f'''    <div class="card product-card shop-card" data-keywords="{kw_list}" data-brand="{html.escape((product.get('brand') or '').lower())}"{soon_attr}>
       <a href="{href}"><img src="{thumb}" alt="{product['title']}"></a>
       <div class="card-body">
         <h3><a href="{href}" style="color:inherit;text-decoration:none">{product['title']}</a></h3>
