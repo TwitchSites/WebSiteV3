@@ -1,0 +1,8 @@
+# Words that mean the same thing, one group per line, separated by = signs.
+# Used by the Store page search so "mag" also finds "magazine". Add your own lines.
+mag = magazine = clip
+gearbox = gear box = gb
+hopup = hop up = hop-up
+nozzle = nozzel
+battery = batt = lipo
+gelballs = gel balls = ammo
