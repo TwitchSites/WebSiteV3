@@ -1,0 +1,6 @@
+/* header: keep logo and buttons on one row on mid-width screens */
+@media (min-width:801px) and (max-width:1200px){
+.nav-wrap{flex-wrap:nowrap!important;gap:12px!important;padding:5px 16px!important}
+.brand,.brand-logo{height:108px!important;width:auto!important;flex:0 0 auto}
+.nav-tiles{gap:9px!important;flex-wrap:nowrap!important;min-width:0}
+.tile-label{padding:9px 10px 7px!important;font-size:10px!important;letter-spacing:.2px}}
