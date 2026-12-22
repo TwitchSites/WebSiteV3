@@ -58,7 +58,9 @@ def load_synonyms():
 
 def head_html(shop):
     """Always links site-fixes.css (small layout fixes for every page); shop.css only when the store is on."""
-    return '\n<link rel="stylesheet" href="site-fixes.css">' + ('\n<link rel="stylesheet" href="shop.css">' if shop else "")
+    nav = ('\n<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(\'.tile-label[href^="store.html"]\');'
+           'if(a)e.stopImmediatePropagation()},true)</script>')   # Store button has no dropdown: one tap goes straight to the page
+    return '\n<link rel="stylesheet" href="site-fixes.css">' + nav + ('\n<link rel="stylesheet" href="shop.css">' if shop else "")
 
 
 def body_html(shop):
