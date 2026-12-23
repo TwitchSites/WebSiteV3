@@ -1,0 +1,5 @@
+Title: Classic CNC trigger black
+Description: CNC machined 7075 aluminium trigger with a classic shape in black for M4/M16 gearboxes, with a screw to set its rest position for a short pull. It is made for electronic trigger units (such as the Leviathan V2) that do not need the mechanical safe lock, which does not work with this trigger.
+SKU: JEF-0010
+Brand: Jefftron
+Keywords: cnc trigger, classic trigger, m4 trigger, v2 gearbox, black, jefftron
