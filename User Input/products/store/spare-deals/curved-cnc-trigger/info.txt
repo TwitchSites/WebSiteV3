@@ -1,0 +1,5 @@
+Title: Curved CNC trigger
+Description: CNC machined 7075 aluminium curved trigger for M4/M16 gearboxes, in black or red, with a screw to set its rest position for a short pull. It is made for electronic trigger units (such as the Leviathan V2) that do not need the mechanical safe lock, which does not work with this trigger.
+SKU: JEF-0009
+Brand: Jefftron
+Keywords: cnc trigger, curved trigger, m4 trigger, v2 gearbox, jefftron
