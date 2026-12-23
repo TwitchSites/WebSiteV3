@@ -1,0 +1,5 @@
+Title: Leviathan - V3 optical
+Description: Electronic trigger unit for V3 gearboxes (AK and G36 type) that uses optical sensors only and is set up wirelessly from a phone app. It has an external input port, and can be ordered with the adjustable trigger, a stock extender or gel blaster wiring.
+SKU: JEF-0005
+Brand: Jefftron
+Keywords: etu, mosfet, v3 gearbox, ak, leviathan, jefftron
