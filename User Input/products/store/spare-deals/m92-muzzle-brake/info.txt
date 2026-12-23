@@ -1,0 +1,7 @@
+Title: M92 Muzzle Brake (Taurus)
+Description: This Muzzle Brake was designed in-house, to slide directly onto the original lower rail with a grub screw locking into the original rail cross cut.<br><br>Featuring a full length lower rail & contours that follow that signitures Taurus shape
+Price: 47.60
+SKU: MBT-92
+Brand: Bitchin' Blasters
+Keywords: Muzzle brake, Taurus, m92, 3d-printed
+Priority: 5
