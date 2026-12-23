@@ -1,0 +1,5 @@
+Title: Scylla HPA - V2
+Description: Control board for HPA engines in a V2 gearbox shell that replaces the engine's own control unit and trigger board. It works with PolarStar F1, F2 and JACK, Wolverine Inferno Gen 2, Redline N7 Gen-2 and other 5V solenoid systems, and is set up wirelessly from the Jefftron app.
+SKU: JEF-0003
+Brand: Jefftron
+Keywords: hpa, fcu, v2 gearbox, polarstar, scylla, jefftron
