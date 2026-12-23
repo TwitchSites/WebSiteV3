@@ -1,0 +1,5 @@
+Title: Adapter for Jefftron trigger
+Description: 3D printed magnet adapter that fits a Jefftron CNC M4/M16 trigger so it can be used with the Scylla V2 (to stock or to front). It only fits Jefftron CNC triggers.
+SKU: JEF-0006
+Brand: Jefftron
+Keywords: trigger adapter, magnet adapter, scylla v2, m4 trigger, jefftron
