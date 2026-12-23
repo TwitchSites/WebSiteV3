@@ -1,0 +1,5 @@
+Title: Scylla - V2 to front
+Description: Electronic trigger unit for V2 gearboxes, wired to the front, using optical and magnetic sensors. It is set up wirelessly from the Jefftron phone app (iOS and Android), and trigger sensitivity is set in the app using a magnet adapter on a standard V2 trigger.
+SKU: JEF-0002
+Brand: Jefftron
+Keywords: etu, mosfet, v2 gearbox, scylla, front wired, jefftron
