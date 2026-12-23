@@ -1,0 +1,5 @@
+Title: Speed CNC trigger
+Description: CNC machined 7075 aluminium speed-style trigger for M4/M16 gearboxes, in black, red or blue, with a screw to set its rest position for a short pull. It is made for electronic trigger units (such as the Leviathan V2) that do not need the mechanical safe lock, which does not work with this trigger.
+SKU: JEF-0007
+Brand: Jefftron
+Keywords: cnc trigger, speed trigger, m4 trigger, v2 gearbox, jefftron
