@@ -395,7 +395,7 @@ function wireItem(){
 /* ---- basket / checkout ---- */
 function totals(){
   var sub=0,save=0; basket.forEach(function(l){var it=cat[l.sku]; if(!it)return; sub+=price(it)*l.qty; if(!isBO(it))save+=(it.price-price(it))*l.qty});
-  var post=pickup?0:(+meta.postage||0); return {sub:sub,save:save,post:post,total:sub+post};
+  var post=(+meta.postage||0); return {sub:sub,save:save,post:post,total:sub+post};
 }
 function cartBtn(){
   var b=$('bb-cart-btn'), n=basket.reduce(function(a,l){return a+l.qty},0);
@@ -427,12 +427,11 @@ function drawCart(){
     if(anyBO)h+='<div class="note" style="margin:8px 0">Your basket has back-ordered items. We order them from our supplier once you pay, and send everything together when they arrive.'+(codeOk?' Discount codes do not apply to back-order items.':'')+'</div>';
     h+='<div class="bb-tot"><span>Items</span><span>'+money(t.sub)+'</span></div>';
     if(codeOk&&t.save>0.004)h+='<div class="bb-tot save"><span>Code '+esc(code)+' saves you</span><span>&minus;'+money(t.save)+'</span></div>';
-    h+='<div class="bb-tot"><span>Postage'+(pickup?' (pickup)':'')+'</span><span>'+money(t.post)+'</span></div>';
+    h+='<div class="bb-tot"><span>Postage</span><span>'+money(t.post)+'</span></div>';
     h+='<div class="bb-tot big"><span>Total</span><span>'+money(t.total)+'</span></div>';
     h+='<h3 style="margin-top:22px">Your details</h3>';
     h+='<input type="text" id="bb-name" placeholder="Full name" autocomplete="name"><input type="email" id="bb-email" placeholder="Email" autocomplete="email"><input type="tel" id="bb-phone" placeholder="Phone (optional)" autocomplete="tel">';
-    h+='<label class="chk"><input type="checkbox" id="bb-pick"'+(pickup?' checked':'')+'><span>I will pick up'+(meta.pickup?' ('+esc(meta.pickup)+')':'')+'. No postage.</span></label>';
-    h+='<textarea id="bb-addr" rows="3" placeholder="Delivery address"'+(pickup?' style="display:none"':'')+' autocomplete="street-address"></textarea>';
+    h+='<textarea id="bb-addr" rows="3" placeholder="Delivery address" autocomplete="street-address"></textarea>';
     h+='<label class="chk"><input type="checkbox" id="bb-keep"><span>Keep my details for next time</span></label>';
     h+='<label class="chk"><input type="checkbox" id="bb-news"><span>Email me news and offers</span></label>';
     h+='<div class="hp"><label>Website<input type="text" id="bb-web" tabindex="-1" autocomplete="off"></label></div>';
@@ -459,19 +458,18 @@ function wireCart(){
     var v=($('bb-code').value||'').trim(); if(!v)return; code=v; s('bb_code',{c:v,t:Date.now()}); codeMsg='Checking...';
     load().then(function(){renderAll();drawCart()});
   };
-  $('bb-pick').onchange=function(){readForm();pickup=$('bb-pick').checked;drawCart()};
   $('bb-send').onclick=send;
 }
 function send(){
   readForm(); var err=$('bb-err'); err.textContent='';
   if(!form.name.trim()||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())){err.textContent='Please enter your name and a valid email.';return}
-  if(!pickup&&!form.addr.trim()){err.textContent='Please enter a delivery address, or choose pickup.';return}
+  if(!form.addr.trim()){err.textContent='Please enter a delivery address.';return}
   var t=totals(), btn=$('bb-send'); btn.disabled=true; btn.textContent='Sending...';
-  var body={items:basket.map(function(l){return{sku:l.sku,qty:l.qty}}),name:form.name,email:form.email,phone:form.phone,address:pickup?'':form.addr,pickup:pickup,
+  var body={items:basket.map(function(l){return{sku:l.sku,qty:l.qty}}),name:form.name,email:form.email,phone:form.phone,address:form.addr,pickup:false,
     code:codeOk?code:'',keep:form.keep,newsletter:form.news,website:($('bb-web')||{}).value||'',clientTotal:Math.round(t.total*100)/100,bid:bid};
   fetch(C.api,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(function(r){return r.json()}).then(function(d){
     if(d&&d.ok){basket=[];saveBasket();cartBtn();
-      done='Order '+d.ref+' received. '+(d.status==='invoiced'?'Your invoice is on its way to your email now (check junk mail). It includes PayID and bank transfer details.':'We are just checking your order and will email your invoice shortly.');drawCart();return}
+      done='Order '+d.ref+' received. '+(d.status==='invoiced'?'Your invoice is on its way to your email now (check junk mail).':'We are just checking your order and will email your invoice shortly.');drawCart();return}
     btn.disabled=false;btn.textContent='Place order';
     err.textContent=(d&&d.error)||'Something went wrong. Please try again.';
     if(d&&d.changed)load().then(function(){renderAll();drawCart();var e2=$('bb-err');if(e2)e2.textContent=d.error});
