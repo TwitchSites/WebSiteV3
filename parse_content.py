@@ -314,14 +314,29 @@ def _check_skus(products):
     return products
 
 
+def _store_enabled():
+    """True when User Input/store/store.txt has Enabled: yes. Store products are only shown on the site while the store is on."""
+    path = os.path.join(ROOT, "store", "store.txt")
+    if not os.path.exists(path):
+        return False
+    with open(path, "r", encoding="utf-8") as fh:
+        for raw in fh:
+            m = re.match(r"^Enabled:\s*(.*)$", raw.strip(), re.I)
+            if m:
+                return m.group(1).strip().lower() in ("yes", "y", "true", "on", "1")
+    return False
+
+
 def parse_products():
+    store_on = _store_enabled()
     return _check_skus({
         "3d-printed": parse_product_folder(
             os.path.join(ROOT, "products", "3d-printed"), "3d-printed"),
+        # store products (spare deals / used blasters) are hidden from the site while the store is switched off
         "spare-deals": parse_product_folder(
-            os.path.join(ROOT, "products", "store", "spare-deals"), "spare-deals"),
+            os.path.join(ROOT, "products", "store", "spare-deals"), "spare-deals") if store_on else [],
         "used-blasters": parse_product_folder(
-            os.path.join(ROOT, "products", "store", "used-blasters"), "used-blasters"),
+            os.path.join(ROOT, "products", "store", "used-blasters"), "used-blasters") if store_on else [],
     })
 
 
