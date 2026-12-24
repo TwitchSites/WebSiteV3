@@ -14,6 +14,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site-fixes.css">
 <script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('.tile-label[href^="store.html"]');if(a)e.stopImmediatePropagation()},true)</script>
+<link rel="stylesheet" href="shop.css">
 
 <style>
   :root{
@@ -1102,12 +1103,7 @@ img.hero-photo-brands-hero{ object-fit:cover; object-position:center center; tra
 <section id="online-store">
   <div class="wrap">
     
-    <div class="promo-banner construction-banner">
-      <div>
-        <span class="kicker">Online store</span>
-        <h3>Online store under construction</h3>
-      </div>
-    </div>
+    <div class="shop-intro" data-shop><span class="kicker">Online store</span><h3>Order online</h3><p>Tap an item to choose options and add it to your basket. We email your invoice with PayID and bank transfer details. Prices and stock update live.</p></div>
   </div>
 </section>
 
@@ -1119,148 +1115,164 @@ img.hero-photo-brands-hero{ object-fit:cover; object-position:center center; tra
       <p>Keep an eye here for discounted spares and clearance parts as they come up.</p>
     </div>
     <div class="card-row cols-3">
-    <div class="card product-card" data-keywords="muzzle brake,taurus,m92,3d-printed" data-brand="bitchin&#x27; blasters">
-      <img src="User Input/products/store/spare-deals/m92-muzzle-brake/m92-muzzle-brake.jpg" alt="M92 Muzzle Brake (Taurus)">
+    <div class="card product-card shop-card" data-keywords="muzzle brake,taurus,m92,3d-printed" data-brand="bitchin&#x27; blasters">
+      <a href="shop/mbt-92.html"><img src="User Input/products/store/spare-deals/m92-muzzle-brake/m92-muzzle-brake.jpg" alt="M92 Muzzle Brake (Taurus)"></a>
       <div class="card-body">
-        <h3>M92 Muzzle Brake (Taurus)</h3>
+        <h3><a href="shop/mbt-92.html" style="color:inherit;text-decoration:none">M92 Muzzle Brake (Taurus)</a></h3>
         <p>This Muzzle Brake was designed in-house, to slide directly onto the original lower rail with a grub screw locking into the original rail cross cut.<br><br>Featuring a full length lower rail & contours that follow that signitures Taurus shape</p>
-        <div class="product-meta"><span class="product-price">47.60</span></div>
-        <a class="btn small" href="build-gallery.html?keyword=muzzle brake">See Examples</a>
+        <div class="shop-live" data-base="MBT-92">47.60</div>
+        <div class="product-meta"></div>
+        <a class="btn small primary" href="shop/mbt-92.html">View options</a> <a class="btn small" href="build-gallery.html?keyword=muzzle brake">See Examples</a>
       </div>
     </div>
-    <div class="card product-card" data-keywords="trigger adapter,magnet adapter,scylla v2,m4 trigger,jefftron" data-brand="jefftron">
-      <img src="User Input/products/store/spare-deals/adapter-for-jefftron-trigger/adapter-for-jefftron-trigger.jpg" alt="Adapter for Jefftron trigger">
+    <div class="card product-card shop-card" data-keywords="trigger adapter,magnet adapter,scylla v2,m4 trigger,jefftron" data-brand="jefftron">
+      <a href="shop/jef-0006.html"><img src="User Input/products/store/spare-deals/adapter-for-jefftron-trigger/adapter-for-jefftron-trigger.jpg" alt="Adapter for Jefftron trigger"></a>
       <div class="card-body">
-        <h3>Adapter for Jefftron trigger</h3>
+        <h3><a href="shop/jef-0006.html" style="color:inherit;text-decoration:none">Adapter for Jefftron trigger</a></h3>
         <p>3D printed magnet adapter that fits a Jefftron CNC M4/M16 trigger so it can be used with the Scylla V2 (to stock or to front). It only fits Jefftron CNC triggers.</p>
+        <div class="shop-live" data-base="JEF-0006"></div>
         <div class="product-meta"></div>
-        <a class="btn small" href="build-gallery.html?keyword=trigger adapter">See Examples</a>
+        <a class="btn small primary" href="shop/jef-0006.html">View options</a> <a class="btn small" href="build-gallery.html?keyword=trigger adapter">See Examples</a>
       </div>
     </div>
-    <div class="card product-card" data-keywords="adjustable trigger,two stage trigger,trigger add-on,gearbox,jefftron" data-brand="jefftron">
-      <img src="User Input/products/store/spare-deals/adjustable-trigger-v3/adjustable-trigger-v3.jpg" alt="Adjustable trigger - V3">
+    <div class="card product-card shop-card" data-keywords="adjustable trigger,two stage trigger,trigger add-on,gearbox,jefftron" data-brand="jefftron">
+      <a href="shop/jef-0011.html"><img src="User Input/products/store/spare-deals/adjustable-trigger-v3/adjustable-trigger-v3.jpg" alt="Adjustable trigger - V3"></a>
       <div class="card-body">
-        <h3>Adjustable trigger - V3</h3>
+        <h3><a href="shop/jef-0011.html" style="color:inherit;text-decoration:none">Adjustable trigger - V3</a></h3>
         <p>Add-on that sits in the gearbox and gives the trigger a real-gun style single-stage or two-stage feel, with a wall to push through before the shot.</p>
+        <div class="shop-live" data-base="JEF-0011"></div>
         <div class="product-meta"></div>
-        <a class="btn small" href="build-gallery.html?keyword=adjustable trigger">See Examples</a>
+        <a class="btn small primary" href="shop/jef-0011.html">View options</a> <a class="btn small" href="build-gallery.html?keyword=adjustable trigger">See Examples</a>
       </div>
     </div>
-    <div class="card product-card" data-keywords="patch,name patch,velcro patch,pvc patch,leviathan,jefftron" data-brand="jefftron">
-      <img src="User Input/products/store/spare-deals/brand-patch/brand-patch.jpg" alt="Brand patch">
+    <div class="card product-card shop-card" data-keywords="patch,name patch,velcro patch,pvc patch,leviathan,jefftron" data-brand="jefftron">
+      <a href="shop/jef-0015.html"><img src="User Input/products/store/spare-deals/brand-patch/brand-patch.jpg" alt="Brand patch"></a>
       <div class="card-body">
-        <h3>Brand patch</h3>
+        <h3><a href="shop/jef-0015.html" style="color:inherit;text-decoration:none">Brand patch</a></h3>
         <p>"Leviathan by Jefftron" name patch made from 3D PVC rubber with a Velcro back, 26 x 80 mm, in full colour, green or black and white.</p>
+        <div class="shop-live" data-base="JEF-0015"></div>
         <div class="product-meta"></div>
-        <a class="btn small" href="build-gallery.html?keyword=patch">See Examples</a>
+        <a class="btn small primary" href="shop/jef-0015.html">View options</a> <a class="btn small" href="build-gallery.html?keyword=patch">See Examples</a>
       </div>
     </div>
-    <div class="card product-card" data-keywords="cnc trigger,classic trigger,m4 trigger,v2 gearbox,black,jefftron" data-brand="jefftron">
-      <img src="User Input/products/store/spare-deals/classic-cnc-trigger-black/classic-cnc-trigger-black.jpg" alt="Classic CNC trigger black">
+    <div class="card product-card shop-card" data-keywords="cnc trigger,classic trigger,m4 trigger,v2 gearbox,black,jefftron" data-brand="jefftron">
+      <a href="shop/jef-0010.html"><img src="User Input/products/store/spare-deals/classic-cnc-trigger-black/classic-cnc-trigger-black.jpg" alt="Classic CNC trigger black"></a>
       <div class="card-body">
-        <h3>Classic CNC trigger black</h3>
+        <h3><a href="shop/jef-0010.html" style="color:inherit;text-decoration:none">Classic CNC trigger black</a></h3>
         <p>CNC machined 7075 aluminium trigger with a classic shape in black for M4/M16 gearboxes, with a screw to set its rest position for a short pull. It is made for electronic trigger units (such as the Leviathan V2) that do not need the mechanical safe lock, which does not work with this trigger.</p>
+        <div class="shop-live" data-base="JEF-0010"></div>
         <div class="product-meta"></div>
-        <a class="btn small" href="build-gallery.html?keyword=cnc trigger">See Examples</a>
+        <a class="btn small primary" href="shop/jef-0010.html">View options</a> <a class="btn small" href="build-gallery.html?keyword=cnc trigger">See Examples</a>
       </div>
     </div>
-    <div class="card product-card" data-keywords="cnc trigger,curved trigger,m4 trigger,v2 gearbox,jefftron" data-brand="jefftron">
-      <img src="User Input/products/store/spare-deals/curved-cnc-trigger/curved-cnc-trigger.jpg" alt="Curved CNC trigger">
+    <div class="card product-card shop-card" data-keywords="cnc trigger,curved trigger,m4 trigger,v2 gearbox,jefftron" data-brand="jefftron">
+      <a href="shop/jef-0009.html"><img src="User Input/products/store/spare-deals/curved-cnc-trigger/curved-cnc-trigger.jpg" alt="Curved CNC trigger"></a>
       <div class="card-body">
-        <h3>Curved CNC trigger</h3>
+        <h3><a href="shop/jef-0009.html" style="color:inherit;text-decoration:none">Curved CNC trigger</a></h3>
         <p>CNC machined 7075 aluminium curved trigger for M4/M16 gearboxes, in black or red, with a screw to set its rest position for a short pull. It is made for electronic trigger units (such as the Leviathan V2) that do not need the mechanical safe lock, which does not work with this trigger.</p>
+        <div class="shop-live" data-base="JEF-0009"></div>
         <div class="product-meta"></div>
-        <a class="btn small" href="build-gallery.html?keyword=cnc trigger">See Examples</a>
+        <a class="btn small primary" href="shop/jef-0009.html">View options</a> <a class="btn small" href="build-gallery.html?keyword=cnc trigger">See Examples</a>
       </div>
     </div>
-    <div class="card product-card" data-keywords="cnc trigger,flat trigger,m4 trigger,v2 gearbox,jefftron" data-brand="jefftron">
-      <img src="User Input/products/store/spare-deals/flat-cnc-trigger/flat-cnc-trigger.jpg" alt="Flat CNC trigger">
+    <div class="card product-card shop-card" data-keywords="cnc trigger,flat trigger,m4 trigger,v2 gearbox,jefftron" data-brand="jefftron">
+      <a href="shop/jef-0008.html"><img src="User Input/products/store/spare-deals/flat-cnc-trigger/flat-cnc-trigger.jpg" alt="Flat CNC trigger"></a>
       <div class="card-body">
-        <h3>Flat CNC trigger</h3>
+        <h3><a href="shop/jef-0008.html" style="color:inherit;text-decoration:none">Flat CNC trigger</a></h3>
         <p>CNC machined 7075 aluminium flat-faced trigger for M4/M16 gearboxes, in black or red, with a screw to set its rest position for a short pull. It is made for electronic trigger units (such as the Leviathan V2) that do not need the mechanical safe lock, which does not work with this trigger.</p>
+        <div class="shop-live" data-base="JEF-0008"></div>
         <div class="product-meta"></div>
-        <a class="btn small" href="build-gallery.html?keyword=cnc trigger">See Examples</a>
+        <a class="btn small primary" href="shop/jef-0008.html">View options</a> <a class="btn small" href="build-gallery.html?keyword=cnc trigger">See Examples</a>
       </div>
     </div>
-    <div class="card product-card" data-keywords="etu,mosfet,v3 gearbox,ak,leviathan,jefftron" data-brand="jefftron">
-      <img src="User Input/products/store/spare-deals/leviathan-v3-optical/leviathan-v3-optical.jpg" alt="Leviathan - V3 optical">
+    <div class="card product-card shop-card" data-keywords="etu,mosfet,v3 gearbox,ak,leviathan,jefftron" data-brand="jefftron">
+      <a href="shop/jef-0005.html"><img src="User Input/products/store/spare-deals/leviathan-v3-optical/leviathan-v3-optical.jpg" alt="Leviathan - V3 optical"></a>
       <div class="card-body">
-        <h3>Leviathan - V3 optical</h3>
+        <h3><a href="shop/jef-0005.html" style="color:inherit;text-decoration:none">Leviathan - V3 optical</a></h3>
         <p>Electronic trigger unit for V3 gearboxes (AK and G36 type) that uses optical sensors only and is set up wirelessly from a phone app. It has an external input port, and can be ordered with the adjustable trigger, a stock extender or gel blaster wiring.</p>
+        <div class="shop-live" data-base="JEF-0005"></div>
         <div class="product-meta"></div>
-        <a class="btn small" href="build-gallery.html?keyword=etu">See Examples</a>
+        <a class="btn small primary" href="shop/jef-0005.html">View options</a> <a class="btn small" href="build-gallery.html?keyword=etu">See Examples</a>
       </div>
     </div>
-    <div class="card product-card" data-keywords="patch,velcro patch,pvc patch,leviathan,jefftron" data-brand="jefftron">
-      <img src="User Input/products/store/spare-deals/patch-leviathan/patch-leviathan.jpg" alt="Patch Leviathan">
+    <div class="card product-card shop-card" data-keywords="patch,velcro patch,pvc patch,leviathan,jefftron" data-brand="jefftron">
+      <a href="shop/jef-0014.html"><img src="User Input/products/store/spare-deals/patch-leviathan/patch-leviathan.jpg" alt="Patch Leviathan"></a>
       <div class="card-body">
-        <h3>Patch Leviathan</h3>
+        <h3><a href="shop/jef-0014.html" style="color:inherit;text-decoration:none">Patch Leviathan</a></h3>
         <p>Leviathan logo patch made from 3D PVC rubber with a Velcro back, 70 x 50 mm, in full colour, green or black and white.</p>
+        <div class="shop-live" data-base="JEF-0014"></div>
         <div class="product-meta"></div>
-        <a class="btn small" href="build-gallery.html?keyword=patch">See Examples</a>
+        <a class="btn small primary" href="shop/jef-0014.html">View options</a> <a class="btn small" href="build-gallery.html?keyword=patch">See Examples</a>
       </div>
     </div>
-    <div class="card product-card" data-keywords="etu,mosfet,v2 gearbox,scylla,front wired,jefftron" data-brand="jefftron">
-      <img src="User Input/products/store/spare-deals/scylla-v2-to-front/scylla-v2-to-front.jpg" alt="Scylla - V2 to front">
+    <div class="card product-card shop-card" data-keywords="etu,mosfet,v2 gearbox,scylla,front wired,jefftron" data-brand="jefftron">
+      <a href="shop/jef-0002.html"><img src="User Input/products/store/spare-deals/scylla-v2-to-front/scylla-v2-to-front.jpg" alt="Scylla - V2 to front"></a>
       <div class="card-body">
-        <h3>Scylla - V2 to front</h3>
+        <h3><a href="shop/jef-0002.html" style="color:inherit;text-decoration:none">Scylla - V2 to front</a></h3>
         <p>Electronic trigger unit for V2 gearboxes, wired to the front, using optical and magnetic sensors. It is set up wirelessly from the Jefftron phone app (iOS and Android), and trigger sensitivity is set in the app using a magnet adapter on a standard V2 trigger.</p>
+        <div class="shop-live" data-base="JEF-0002"></div>
         <div class="product-meta"></div>
-        <a class="btn small" href="build-gallery.html?keyword=etu">See Examples</a>
+        <a class="btn small primary" href="shop/jef-0002.html">View options</a> <a class="btn small" href="build-gallery.html?keyword=etu">See Examples</a>
       </div>
     </div>
-    <div class="card product-card" data-keywords="etu,mosfet,v2 gearbox,scylla,rear wired,jefftron" data-brand="jefftron">
-      <img src="User Input/products/store/spare-deals/scylla-v2-to-stock/scylla-v2-to-stock.jpg" alt="Scylla - V2 to stock">
+    <div class="card product-card shop-card" data-keywords="etu,mosfet,v2 gearbox,scylla,rear wired,jefftron" data-brand="jefftron">
+      <a href="shop/jef-0001.html"><img src="User Input/products/store/spare-deals/scylla-v2-to-stock/scylla-v2-to-stock.jpg" alt="Scylla - V2 to stock"></a>
       <div class="card-body">
-        <h3>Scylla - V2 to stock</h3>
+        <h3><a href="shop/jef-0001.html" style="color:inherit;text-decoration:none">Scylla - V2 to stock</a></h3>
         <p>Electronic trigger unit for V2 gearboxes, wired to the rear (stock), using optical and magnetic sensors. It is set up wirelessly from the Jefftron phone app (iOS and Android), and trigger sensitivity is set in the app using a magnet adapter on a standard V2 trigger.</p>
+        <div class="shop-live" data-base="JEF-0001"></div>
         <div class="product-meta"></div>
-        <a class="btn small" href="build-gallery.html?keyword=etu">See Examples</a>
+        <a class="btn small primary" href="shop/jef-0001.html">View options</a> <a class="btn small" href="build-gallery.html?keyword=etu">See Examples</a>
       </div>
     </div>
-    <div class="card product-card" data-keywords="hpa,fcu,v2 gearbox,polarstar,scylla,jefftron" data-brand="jefftron">
-      <img src="User Input/products/store/spare-deals/scylla-hpa-v2/scylla-hpa-v2.jpg" alt="Scylla HPA - V2">
+    <div class="card product-card shop-card" data-keywords="hpa,fcu,v2 gearbox,polarstar,scylla,jefftron" data-brand="jefftron">
+      <a href="shop/jef-0003.html"><img src="User Input/products/store/spare-deals/scylla-hpa-v2/scylla-hpa-v2.jpg" alt="Scylla HPA - V2"></a>
       <div class="card-body">
-        <h3>Scylla HPA - V2</h3>
+        <h3><a href="shop/jef-0003.html" style="color:inherit;text-decoration:none">Scylla HPA - V2</a></h3>
         <p>Control board for HPA engines in a V2 gearbox shell that replaces the engine's own control unit and trigger board. It works with PolarStar F1, F2 and JACK, Wolverine Inferno Gen 2, Redline N7 Gen-2 and other 5V solenoid systems, and is set up wirelessly from the Jefftron app.</p>
+        <div class="shop-live" data-base="JEF-0003"></div>
         <div class="product-meta"></div>
-        <a class="btn small" href="build-gallery.html?keyword=hpa">See Examples</a>
+        <a class="btn small primary" href="shop/jef-0003.html">View options</a> <a class="btn small" href="build-gallery.html?keyword=hpa">See Examples</a>
       </div>
     </div>
-    <div class="card product-card" data-keywords="hpa,fcu,v3 gearbox,polarstar,scylla,jefftron" data-brand="jefftron">
-      <img src="User Input/products/store/spare-deals/scylla-hpa-v3/scylla-hpa-v3.jpg" alt="Scylla HPA - V3">
+    <div class="card product-card shop-card" data-keywords="hpa,fcu,v3 gearbox,polarstar,scylla,jefftron" data-brand="jefftron">
+      <a href="shop/jef-0004.html"><img src="User Input/products/store/spare-deals/scylla-hpa-v3/scylla-hpa-v3.jpg" alt="Scylla HPA - V3"></a>
       <div class="card-body">
-        <h3>Scylla HPA - V3</h3>
+        <h3><a href="shop/jef-0004.html" style="color:inherit;text-decoration:none">Scylla HPA - V3</a></h3>
         <p>Control board for HPA engines in a V3 gearbox shell that replaces the engine's own control unit and trigger board. It works with PolarStar F1, F2 and JACK, Wolverine Inferno Gen 2, Redline N7 Gen-2 and other 5V solenoid systems, and is set up wirelessly from the Jefftron app.</p>
+        <div class="shop-live" data-base="JEF-0004"></div>
         <div class="product-meta"></div>
-        <a class="btn small" href="build-gallery.html?keyword=hpa">See Examples</a>
+        <a class="btn small primary" href="shop/jef-0004.html">View options</a> <a class="btn small" href="build-gallery.html?keyword=hpa">See Examples</a>
       </div>
     </div>
-    <div class="card product-card" data-keywords="cnc trigger,speed trigger,m4 trigger,v2 gearbox,jefftron" data-brand="jefftron">
-      <img src="User Input/products/store/spare-deals/speed-cnc-trigger/speed-cnc-trigger.jpg" alt="Speed CNC trigger">
+    <div class="card product-card shop-card" data-keywords="cnc trigger,speed trigger,m4 trigger,v2 gearbox,jefftron" data-brand="jefftron">
+      <a href="shop/jef-0007.html"><img src="User Input/products/store/spare-deals/speed-cnc-trigger/speed-cnc-trigger.jpg" alt="Speed CNC trigger"></a>
       <div class="card-body">
-        <h3>Speed CNC trigger</h3>
+        <h3><a href="shop/jef-0007.html" style="color:inherit;text-decoration:none">Speed CNC trigger</a></h3>
         <p>CNC machined 7075 aluminium speed-style trigger for M4/M16 gearboxes, in black, red or blue, with a screw to set its rest position for a short pull. It is made for electronic trigger units (such as the Leviathan V2) that do not need the mechanical safe lock, which does not work with this trigger.</p>
+        <div class="shop-live" data-base="JEF-0007"></div>
         <div class="product-meta"></div>
-        <a class="btn small" href="build-gallery.html?keyword=cnc trigger">See Examples</a>
+        <a class="btn small primary" href="shop/jef-0007.html">View options</a> <a class="btn small" href="build-gallery.html?keyword=cnc trigger">See Examples</a>
       </div>
     </div>
-    <div class="card product-card" data-keywords="trigger spring,v2 gearbox,m4,spare spring,jefftron" data-brand="jefftron">
-      <img src="User Input/products/store/spare-deals/trigger-spring-v2/trigger-spring-v2.jpg" alt="Trigger spring V2">
+    <div class="card product-card shop-card" data-keywords="trigger spring,v2 gearbox,m4,spare spring,jefftron" data-brand="jefftron">
+      <a href="shop/jef-0012.html"><img src="User Input/products/store/spare-deals/trigger-spring-v2/trigger-spring-v2.jpg" alt="Trigger spring V2"></a>
       <div class="card-body">
-        <h3>Trigger spring V2</h3>
+        <h3><a href="shop/jef-0012.html" style="color:inherit;text-decoration:none">Trigger spring V2</a></h3>
         <p>Replacement spring-steel trigger spring for V2 gearboxes (M4/M16, MP5 and G3 type).</p>
+        <div class="shop-live" data-base="JEF-0012"></div>
         <div class="product-meta"></div>
-        <a class="btn small" href="build-gallery.html?keyword=trigger spring">See Examples</a>
+        <a class="btn small primary" href="shop/jef-0012.html">View options</a> <a class="btn small" href="build-gallery.html?keyword=trigger spring">See Examples</a>
       </div>
     </div>
-    <div class="card product-card" data-keywords="trigger spring,ak trigger,retroarms,spare spring,jefftron" data-brand="jefftron">
-      <img src="User Input/products/store/spare-deals/trigger-spring-v3/trigger-spring-v3.jpg" alt="Trigger spring V3">
+    <div class="card product-card shop-card" data-keywords="trigger spring,ak trigger,retroarms,spare spring,jefftron" data-brand="jefftron">
+      <a href="shop/jef-0013.html"><img src="User Input/products/store/spare-deals/trigger-spring-v3/trigger-spring-v3.jpg" alt="Trigger spring V3"></a>
       <div class="card-body">
-        <h3>Trigger spring V3</h3>
+        <h3><a href="shop/jef-0013.html" style="color:inherit;text-decoration:none">Trigger spring V3</a></h3>
         <p>Replacement stainless spring-steel spring for the Retroarms CNC AK trigger (type A, black or red).</p>
+        <div class="shop-live" data-base="JEF-0013"></div>
         <div class="product-meta"></div>
-        <a class="btn small" href="build-gallery.html?keyword=trigger spring">See Examples</a>
+        <a class="btn small primary" href="shop/jef-0013.html">View options</a> <a class="btn small" href="build-gallery.html?keyword=trigger spring">See Examples</a>
       </div>
     </div>
   </div>
@@ -1462,5 +1474,7 @@ img.hero-photo-brands-hero{ object-fit:cover; object-position:center center; tra
   } catch (e) {}
 })();
 </script>
+<script>window.BB_SHOP={"api": "https://script.google.com/macros/s/AKfycbzyYaSRYUYpielTwfkXNqCxzixj27RZI1NMtt_vnCTP_AQI1GLECk0bStCgeEOy95-w/exec", "codeDays": 30, "syn": [["mag", "magazine", "clip"], ["gearbox", "gear box", "gb"], ["hopup", "hop up", "hop-up"], ["nozzle", "nozzel"], ["battery", "batt", "lipo"], ["gelballs", "gel balls", "ammo"]]};</script>
+<script src="shop.js" defer></script>
 </body>
 </html>
